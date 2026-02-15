@@ -5,6 +5,8 @@
 #include <string.h> 
 #include <errno.h>
 #include <limits.h>
+#include <signal.h>
+
 
 #define RL_BUFSIZE 1024 // read line buffer size
 #define TOK_BUFSIZE 64
@@ -214,8 +216,16 @@ void loop(void){
     } while(status);
 }
 
+void sigint_handler(int sig){
+    freq = INITIAL_FREQ;
+    printf("\n[WARNING] Carrier Interrupt Signal Received, reset frequency to default safe mode(%d MHz), continue normal operation\n", INITIAL_FREQ);
+    printf("station-controller$ ");
+    fflush(stdout);
+}
+
 void init(){
     freq = INITIAL_FREQ;
+    signal(SIGINT, sigint_handler);
 }
 
 int main(int argc , char **argv){
