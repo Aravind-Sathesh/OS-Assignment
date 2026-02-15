@@ -9,7 +9,9 @@ SYSCALL_DEFINE0(myfork)
 	};
 
 	int pid = kernel_clone(&args);
-	pr_info("Forking using myfork! pid = %d\n", pid);
+	if(pid<0) return pid; // return if kernel_clone failed
+	pr_info("Forking using myfork! parent pid = %d, child pid = %d\n",
+        task_pid_nr(current), pid);
 	return pid;
 	#else
 	/* can not support in nommu mode */
