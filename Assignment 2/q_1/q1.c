@@ -83,7 +83,7 @@ int main() {
     printf("Enter number of segments: ");
     scanf("%d", &m);
 
-    // FIX: upper bound is n (not total_size), per the problem spec
+    // upper bound is n (not total_size), per the problem spec
     if (!isPowerOfTwo(m) || m < 2 || m > n) {
         printf("Invalid input! m must be a power of 2 and 2 <= m <= %d.\n", n);
         return 1;
@@ -98,7 +98,6 @@ int main() {
         printf("%d ", global_array[i]);
     printf("\n");
 
-    // FIX: use malloc instead of VLAs for runtime-sized arrays
     pthread_t           *threads = malloc(m * sizeof(pthread_t));
     struct thread_params *params  = malloc(m * sizeof(struct thread_params));
     struct thread_result **results = malloc(m * sizeof(struct thread_result*));
@@ -151,7 +150,6 @@ int main() {
         current_size *= 2;
     }
 
-    // FIX: correct header to match assignment spec
     printf("\n--- Global Statistics ---\n");
     printf("Global Average: %.2f\n", global_avg);
     printf("Global Minimum: %d\n",   global_min);
@@ -162,9 +160,9 @@ int main() {
         printf("%d ", global_array[i]);
     printf("\n");
 
-    // FIX: free all malloc'd memory
+    
     for (int i = 0; i < m; i++)
-        free(results[i]);   // each thread_result malloc'd in worker()
+        free(results[i]);   
 
     free(threads);
     free(params);
