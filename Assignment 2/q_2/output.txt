@@ -1,0 +1,57 @@
+Program-A (CPU-Bound)
+--------------------------------------------------
+Time Quantum: 2ms
+Involuntary Context Switches: 5759
+Voluntary Context Switches:   8
+Total Elapsed Time:           11.50s
+
+Time Quantum: 5ms
+Involuntary Context Switches: 2196
+Voluntary Context Switches:   8
+Total Elapsed Time:           10.59s
+
+
+Time Quantum: 20ms
+Involuntary Context Switches: 576
+Voluntary Context Switches:   8
+Total Elapsed Time:           10.19s
+
+
+Time Quantum: 100ms
+Involuntary Context Switches: 167
+Voluntary Context Switches:   8
+Total Elapsed Time:           9.98s
+
+Time Quantum: 200ms
+Involuntary Context Switches: 109
+Voluntary Context Switches:   8
+Total Elapsed Time:           9.76s
+
+
+Program-B (I/O-Bound)
+--------------------------------------------------
+Time Quantum: 2ms
+Involuntary Context Switches: 270
+Voluntary Context Switches:   47879
+Total Elapsed Time:           11.51s
+
+Time Quantum: 5ms
+Involuntary Context Switches: 100
+Voluntary Context Switches:   47896
+Total Elapsed Time:           11.54s
+
+
+Time Quantum: 20ms
+Involuntary Context Switches: 25
+Voluntary Context Switches:   47873
+Total Elapsed Time:           10.18s
+
+Time Quantum: 100ms
+Involuntary Context Switches: 2
+Voluntary Context Switches:   36035
+Total Elapsed Time:           8.86s
+
+Time Quantum: 200ms
+Involuntary Context Switches: 0
+Voluntary Context Switches:   47546
+Total Elapsed Time:           8.36s
